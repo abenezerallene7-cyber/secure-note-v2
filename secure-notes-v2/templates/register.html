@@ -1,5 +1,0 @@
-{% extends "base.html" %}{% block content %}<h1>Register</h1>
-<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Username <input name="username" maxlength="30" required autocomplete="username"></label>
-<label>Password (8-128 chars) <input name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password"></label>
-<button>Register</button></form><p><a href="{{ url_for('login') }}">Back to login</a></p>{% endblock %}

@@ -1,7 +1,0 @@
-{% extends "base.html" %}{% block content %}<h1>Account</h1>
-<h2>Change password</h2><form method="post" action="{{ url_for('change_password') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Current password <input name="current" type="password" maxlength="128" required autocomplete="current-password"></label>
-<label>New password <input name="new" type="password" minlength="8" maxlength="128" required autocomplete="new-password"></label><button>Change</button></form>
-<h2>Export</h2><form method="post" action="{{ url_for('export') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Download my notes (JSON)</button></form>
-<h2>Delete account</h2><form method="post" action="{{ url_for('delete_account') }}" data-confirm="Permanently delete your account and all notes?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<label>Password <input name="password" type="password" maxlength="128" required autocomplete="current-password"></label><button class="danger">Delete account</button></form>{% endblock %}

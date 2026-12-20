@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block content %}<h1>Edit note</h1>
-<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-<textarea name="body" maxlength="{{ note_max }}" required>{{ note.body }}</textarea><button>Save</button></form>
-<p><a href="{{ url_for('notes') }}">Cancel</a></p>{% endblock %}
