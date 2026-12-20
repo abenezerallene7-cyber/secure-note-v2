@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}<h1>My notes</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<textarea name="body" maxlength="{{ note_max }}" required></textarea><button>Add note</button></form>
+<form method="get" class="search"><input name="q" value="{{ q }}" maxlength="50" placeholder="Search"><button>Search</button></form>
+<ul class="notes">{% for n in notes %}<li>{% if n.pinned %}<span class="pin">Pinned</span>{% endif %}
+<p>{{ n.body }}</p><small>{{ n.created_at }}</small>
+<a href="{{ url_for('edit_note', nid=n.id) }}">Edit</a>
+<form method="post" action="{{ url_for('pin_note', nid=n.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">{{ 'Unpin' if n.pinned else 'Pin' }}</button></form>
+<form method="post" action="{{ url_for('delete_note', nid=n.id) }}" class="inline" data-confirm="Delete this note?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Delete</button></form></li>
+{% else %}<li>No notes found.</li>{% endfor %}</ul>
+<p>{% if page > 1 %}<a href="{{ url_for('notes', q=q, page=page-1) }}">Previous</a>{% endif %}
+{% if has_next %}<a href="{{ url_for('notes', q=q, page=page+1) }}">Next</a>{% endif %}</p>{% endblock %}
